@@ -3,8 +3,8 @@ public:
     long long maxProduct(vector<int>& nums) {
         int maxel = INT_MIN;
         int secondmaxel = INT_MIN;
-        int n= nums.size();
-        for(int i=0;i<n;i++){
+        
+        for(int i=0;i<nums.size();i++){
             if(abs(nums[i]) > maxel){
                 secondmaxel = maxel;
                 maxel = abs(nums[i]);
