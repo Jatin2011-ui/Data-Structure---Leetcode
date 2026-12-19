@@ -1,12 +1,35 @@
 class Solution {
 public:
     bool isPrefixString(string s, vector<string>& words) {
-        string check;
+        int n = s.length();
+        int i=0;
         for(string &word:words){
-            check += word;
-            if(check == s)
+            for(char ch:word){
+                if(i<n && ch == s[i]){
+                    i++;
+                }else{
+                    return false;
+                }
+            }
+            if(i==n){
                 return true;
+            }
         }
         return false;
     }
 };
+/*class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+        string check;
+        
+        for(string &word : words) {
+            check += word;
+            
+            if(check == s) 
+              return true;
+        }
+        
+        return false;
+    }
+};*/
